@@ -7,7 +7,7 @@ The factory is a Claude Code plugin. Its workflow takes one issue labelled
 has passed a review panel and a gate, or the issue handed back with the
 reason. On the way it writes a spec, builds test-first, has the change
 reviewed by a panel sized to its risk (security, correctness, product, spec
-fit, and Codex), fixes what the panel finds over at most four rounds, files
+fit, and Codex), fixes what the panel finds over at most two rounds, files
 what is left as tickets, and checks the gate in plain code: scope, CI on the
 head commit, Codex on the head commit, no open P1.
 

@@ -110,15 +110,19 @@ a pull request's commit in the session checkout and left it detached there.
 | 6 | Tickets | Haiku, medium effort | Files the P2 that survived the re-grade as issues labelled `needs-triage` plus `bug` or `enhancement`, never a severity (`issues.md`: severity is set by whoever triages, never by automation), linking the pull request. Every P2 of the run goes into one issue, grouped by file inside it, so a pull request's follow-ups are triaged and built together in one run rather than one run each. | Issue numbers |
 | 7 | Approver | Opus, high effort | Section 5. | Approve or escalate |
 
-A review round after round one runs only when the fix stage before it pushed,
-and reviews that commit for P1 only. It is a confirmation round, not a second
+A review round after round one runs only when the fix stage before it pushed
+and the fix carried a P1, and reviews that commit for P1 only. A fix that
+carried no P1, or one after the last review round, gets a Codex pass instead:
+Codex alone reads the new head, so the gate still sees Codex on it, and the
+pass is not counted as a round. It is a confirmation round, not a second
 full panel: Codex, every reviewer whose finding the fix addressed (the
 correctness reviewer when only Codex raised them), and the product reviewer
 when a criterion is visual or the UI/UX verdict is `needed`, because the fix
 may have changed the screens. The
-high tier keeps the full panel in every round. A P1 it finds gets its own fix
-round, up to at most 4 review rounds in all; a P1 still open after the last round
-escalates. `review-loop.md` allows this: a P1 stops a merge at any round, and
+high tier keeps the full panel in every round. A P1 it finds is fixed (`review-loop.md`:
+two rounds, then ship, round two fixing P1 only), with at most
+2 review rounds and 2 fix rounds in all; a P1 still open when the fix rounds run
+out escalates. `review-loop.md` allows this: a P1 stops a merge at any round, and
 only P1 keep the loop going. A run that escalates on an open P1 still
 re-grades and tickets its P2, so no finding is lost on that path either. The
 re-grade reads the commit the branch is at: the fix's push when it pushed,
@@ -256,8 +260,8 @@ posts starts with the line the issues convention requires of an agent:
 
 | Bound | Value |
 | --- | --- |
-| Agents per run | at most 46 (intake, up to five blockers reads, spec, a UI/UX read when the spec is `needed` or adds a screen file under `app/`, build, a CI read after a red build, at most four reviewers in each of four rounds (confirmation rounds usually run one or two), at most four fix rounds with a CI read after each red one, a head read after a fix round that returned nothing, at most six re-grades, tickets, gate facts, approver, merge check, merge, report; the reads that feed a decision (intake, blockers, the UI/UX read, the CI reads, the head read, the Codex collections, gate facts, the merge check) on Opus, and tickets, report and merge on Haiku), plus one Codex collection per round |
-| Review rounds | at most 4 review rounds: round one, then a P1-only round after each fix that pushed; fix rounds stop at the same number |
+| Agents per run | at most 36 (intake, up to five blockers reads, spec, a UI/UX read when the spec is `needed` or adds a screen file under `app/`, build, a CI read after a red build, at most four reviewers in each of two rounds, a Codex pass after a fix that carried no P1 (confirmation rounds usually run one or two), at most two fix rounds with a CI read after each red one, a head read after a fix round that returned nothing, at most six re-grades, tickets, gate facts, approver, merge check, merge, report; the reads that feed a decision (intake, blockers, the UI/UX read, the CI reads, the head read, the Codex collections, gate facts, the merge check) on Opus, and tickets, report and merge on Haiku), plus one Codex collection per round |
+| Review rounds | at most 2 review rounds: round one, then a P1-only round only after a fix that carried a P1; any other fix gets a Codex pass on its head, not counted as a round; fix rounds stop at the same number |
 | Retries of a red build | none: a red local run after a push defers to CI on that commit, never to a rebuild; red or pending CI escalates |
 | Waits | Codex 20 minutes, the CI read 15, each stated in the agent's prompt. The runtime sets no other time limit on an agent; a stalled one is restarted by the runtime and, if it never answers, the run escalates |
 | An agent that returns nothing | before any write, the run aborts and touches nothing; after a write, it escalates as `needs-triage` and still reports |
