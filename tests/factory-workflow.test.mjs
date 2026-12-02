@@ -48,6 +48,7 @@ function defaults() {
   for (const n of [1, 2, 3, 4]) {
     for (const r of ["security", "correctness", "spec", "product"]) rounds[`review:${r}:${n}`] = clean;
     rounds[`codex:${n}`] = codexClean;
+    rounds[`codex:head:${n}`] = codexClean;
   }
   return {
     intake: { repo: "o/r", issues: [issue(5)] },
@@ -238,12 +239,14 @@ describe("factory workflow: review rounds", () => {
     expect(labels).toContain("review:correctness:2");
   });
 
-  test("a P1 that survives the last round escalates as needs-triage", async () => {
+  test("a P1 still open when the fix rounds run out escalates as needs-triage", async () => {
     const every = Object.fromEntries([1, 2, 3, 4].map((n) => [`review:correctness:${n}`, p1]));
-    const { result, labels } = await run({ issue: 5 }, every);
+    const { result, labels } = await run({ issue: 5 }, { ...every, "codex:head:1": { ...codexClean, findings: p1.findings } });
     expect(result).toMatchObject({ decision: "escalated", label: "needs-triage" });
-    expect(labels).toContain("review:correctness:4");
-    expect(labels).not.toContain("review:correctness:5");
+    expect(labels).toContain("review:correctness:2");
+    expect(labels).toContain("fix:2");
+    expect(labels).not.toContain("review:correctness:3");
+    expect(labels).not.toContain("fix:3");
     expect(labels).not.toContain("approver");
   });
 
@@ -937,10 +940,10 @@ describe("factory workflow: calibration findings from the first runs", () => {
     expect(stuck.result).toMatchObject({ decision: "escalated", label: "needs-triage" });
     expect(stuck.calls.find((c) => c.label === "tickets").prompt).toContain("outside one");
     const every = Object.fromEntries([1, 2, 3, 4].map((n) => [`review:correctness:${n}`, one(f("P1", `bug ${n}`), f("P2", `later ${n}`))]));
-    const ceiling = await run({ issue: 5 }, every);
+    const ceiling = await run({ issue: 5 }, { ...every, "codex:head:1": { ...codexClean, findings: [f("P1", "still broken")] } });
     expect(ceiling.result).toMatchObject({ decision: "escalated", label: "needs-triage" });
     const t = ceiling.calls.find((c) => c.label === "tickets").prompt;
-    for (const n of [2, 3, 4]) expect(t).toContain(`later ${n}`);
+    expect(t).toContain("later 2");
   });
 
   test("an escalation for re-graded P1 names every one of them, inside the scope or not", async () => {
@@ -1070,18 +1073,31 @@ describe("factory workflow: calibration findings from the first runs", () => {
     expect(prompt).toMatch(/circular or tautological/);
   });
 
-  test("a P1 found in round two gets its own fix round and a third review", async () => {
-    const { result, labels, calls } = await run({ issue: 5 }, {
+  test("a fix that carried no P1 gets a Codex pass on its head, not a second round", async () => {
+    const { result, labels } = await run({ issue: 5 }, {
       spec: { ...SPEC_OK, risk: "high" },
       "review:correctness:1": one(f("P2", "small thing")),
+    });
+    expect(labels).toContain("fix:1");
+    expect(labels).toContain("codex:head:1");
+    expect(labels).not.toContain("review:spec:2");
+    expect(labels).not.toContain("codex:2");
+    expect(result).toMatchObject({ decision: "approved", rounds: 1 });
+  });
+
+  test("a P1 found in round two is fixed, its head gets a Codex pass, and no third round runs", async () => {
+    const { result, labels, calls } = await run({ issue: 5 }, {
+      spec: { ...SPEC_OK, risk: "high" },
+      "review:correctness:1": one(f("P1", "real bug")),
       "review:spec:2": one(f("P1", "wrong on real inputs")),
     });
+    expect(labels).toContain("review:security:2");
     expect(labels).toContain("fix:2");
-    expect(labels).toContain("review:spec:3");
-    expect(labels).not.toContain("review:spec:4");
+    expect(labels).toContain("codex:head:1");
+    expect(labels).not.toContain("review:spec:3");
     expect(calls.find((c) => c.label === "fix:2").prompt).toContain("wrong on real inputs");
-    expect(calls.find((c) => c.label === "review:spec:3").prompt).toMatch(/report only P1/);
-    expect(result.decision).toBe("approved");
+    expect(calls.find((c) => c.label === "review:spec:2").prompt).toMatch(/report only P1/);
+    expect(result).toMatchObject({ decision: "approved", rounds: 2 });
   });
 
   test("a ticket candidate already fixed at the head is dropped, not ticketed", async () => {
