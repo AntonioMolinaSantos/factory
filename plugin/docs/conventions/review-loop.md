@@ -65,8 +65,10 @@ security exposure: it is worth however many rounds it takes.
 
 ## How the factory applies it
 
-The factory runs at most four review rounds, because a P1 stops a merge at
-any round and only P1 keep the loop going: round one fixes every real finding
-in scope, each later round fixes the P1 the round before found, and a P1 still
-open after the last round escalates. P2 left at the end are re-graded on the
+The factory runs at most two review rounds, the rule above: round one fixes
+every real finding in scope, and round two runs only when that fix carried a
+P1, to confirm it and fix any P1 it finds. A fix that carried no P1, or one
+after round two, gets a Codex pass on its head instead of a panel, so the gate
+still sees Codex on the commit it approves. A P1 still open when the fix
+rounds run out escalates. P2 left at the end are re-graded on the
 final commit and filed as tickets (method sections 3 and 4).

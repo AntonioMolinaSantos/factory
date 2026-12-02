@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.6.9 (2 December 2026)
+
+- **Two review rounds, the second only after a P1** (`review-loop.md`: two
+  rounds, then ship). `MAX_ROUNDS` goes from 4 to 2. A confirmation round
+  runs only when the fix before it carried a P1; a fix with no P1 in it gets
+  a Codex pass on its head instead, not counted as a round, so the gate still
+  sees Codex on the commit it approves. A P1 found in round two is fixed and
+  its head gets a Codex pass; no third round runs. The high tier keeps the
+  full panel in both rounds; outside it a confirmation round still asks only
+  who raised what was fixed, plus Codex. A calibration run spent a second
+  full high-tier round confirming P2 fixes.
+- The agent ceiling per run goes from 46 to 36.
+
 ## 0.6.8 (23 November 2026)
 
 - **The spec-fit reviewer no longer reviews twice.** In a calibration run it

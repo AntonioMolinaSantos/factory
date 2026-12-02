@@ -119,8 +119,8 @@ full panel: Codex, every reviewer whose finding the fix addressed (the
 correctness reviewer when only Codex raised them), and the product reviewer
 when a criterion is visual or the UI/UX verdict is `needed`, because the fix
 may have changed the screens. The
-high tier keeps the full panel in every round. A P1 it finds is fixed (the
-repo convention: two rounds, then ship, round two fixing P1 only), with at most
+high tier keeps the full panel in every round. A P1 it finds is fixed (`review-loop.md`:
+two rounds, then ship, round two fixing P1 only), with at most
 2 review rounds and 2 fix rounds in all; a P1 still open when the fix rounds run
 out escalates. `review-loop.md` allows this: a P1 stops a merge at any round, and
 only P1 keep the loop going. A run that escalates on an open P1 still
