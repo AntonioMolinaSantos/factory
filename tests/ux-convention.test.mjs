@@ -295,12 +295,12 @@ describe("the UI/UX convention in this repo", () => {
       ["R6", /never hidden by sticky parts/, /sticky/],
       ["R6", /a placeholder is never the label/, /placeholder/],
       ["R7", /a new component draws its interaction states \(hover, focus, active, disabled/, /hover, focus, active, disabled/],
-      // Adopted 3 December 2026 (factory 0.6.10), from a second reading of Apple's guidelines.
-      ["R1", /a wait that can pass 400 ms draws its loading state/, /400 ms/],
-      ["R2", /the primary action sits beside what it acts on/, /beside/],
-      ["R3", /a menu lists its frequent actions first, the rest behind one "More"/, /More/],
-      ["R3", /a sheet or dialog dims the screen behind it/, /dim/],
-      ["R9", /the result shows on or beside the element acted on/, /on or beside/],
+      // Adopted 3 December 2026 (factory 0.6.10): Apple's guidelines and three laws from memory.
+      ["R1", /a wait that can pass 400 ms \(any network call\) draws its loading state/, /over 400 ms \(any network call/],
+      ["R2", /the primary action sits beside what it acts on/, /primary action sits beside the thing it acts on/],
+      ["R3", /a menu lists its frequent actions first and stays short/, /names its frequent actions and they come first/],
+      ["R3", /a modal sheet or dialog dims the screen behind it/, /modal sheet and dialog[^.]*dimmed \(a non-modal sheet/],
+      ["R9", /the result shows on or beside the element acted on/, /result shows on or beside the element acted on/],
     ];
     for (const [rule, inRow, inChecklist] of folds) {
       expect(row(rule), `${rule} row`).toMatch(inRow);
@@ -313,20 +313,26 @@ describe("the UI/UX convention in this repo", () => {
     expect(candidates).not.toMatch(/Not applied/);
   });
 
-  // Motion is not a tenth rule: no mockup shows it. Step 7 of the grill carries four
-  // checks for it (3 December 2026, factory 0.6.10, Apple's Motion page), each pointing
-  // to the rule it serves, and the grill record keeps nine lines.
-  test("grill step 7 carries the four motion checks, each tied to its rule", () => {
+  // Motion has no record line: a screenshot cannot show it. Step 7 of the grill carries
+  // four checks for it (3 December 2026, factory 0.6.10, Apple's Motion page); M3 and M4
+  // are R4's and R6's clauses, R4's row names durations, and the record keeps nine lines.
+  test("grill step 7 carries the four motion checks, M3 and M4 as R4's and R6's clauses", () => {
     const skill = read("plugin", "skills", "ux-grill", "SKILL.md").replace(/\s+/g, " ");
     const step7 = skill.split(/ (?=\d+\. \*\*)/).find((s) => s.startsWith("7. **")) ?? "";
     const checks = [
       ["M1", /M1\. Motion explains a change/],
       ["M2", /M2\. The more often an action is used, the less it moves/],
-      ["M3", /M3\. Durations and easings are tokens, never typed by hand \(R4\)/],
-      ["M4", /M4\. Every animation has its reduced-motion path \(R6\)/],
+      ["M3", /M3\. Durations and easings are short tokens, never typed by hand \(R4's clause\)/],
+      ["M4", /M4\. Under R6, every animation has its reduced-motion path/],
     ];
     for (const [id, c] of checks) expect(step7, id).toMatch(c);
+    expect(step7).toMatch(/write any miss and its fix into the spec/);
+    expect(step7).not.toMatch(/Motion stays under rule R6/);
     const doc = read("plugin", "docs", "conventions", "ux-design.md");
+    expect(doc.split("\n").find((l) => l.startsWith("| R4 |"))).toMatch(/No colour, spacing, radius or duration typed by hand/);
+    expect(doc.replace(/\s+/g, " ")).toMatch(/A second reading \(3 December 2026\) folded five more into R1, R2, R3 and R9/);
+    const findings = read("plugin", "docs", "research", "ux-rules-sources.md");
+    expect(findings.split("\n").find((l) => l.startsWith("| Motion: "))).toMatch(/\*\*Leave out\*\* as a record line/);
     expect([...doc.matchAll(/^\| (R\d+) \|/gm)].map((m) => m[1])).toEqual(RULES);
     expect(doc).not.toMatch(/^\| M\d \|/m);
   });
