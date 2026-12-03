@@ -15,12 +15,15 @@ line; it is never the line.
 - **R1.** By hand: list from the data model the states the screen can be in;
   tick each against a drawing; a state not drawn has its reason in the spec.
   Read each error drawing: it says what went wrong and how to fix it, in
-  text, beside the field it concerns when there is one. With skills: `design:ux-copy` writes the empty and the error state (what
+  text, beside the field it concerns when there is one. For every action or
+  load that can take over 400 ms, point to its loading drawing (a placeholder
+  or a progress mark, never a blank). With skills: `design:ux-copy` writes the empty and the error state (what
   this is, why, what to do next).
 
 - **R2.** By hand: open each file at 375 px and 1280 px, then squeeze the
   narrow one to 320 px; the page is never wider than its window; measure the
-  box of every button, link and control. With skills:
+  box of every button, link and control; check that the primary action sits
+  beside the thing it acts on, not across the screen from it. With skills:
   `design:accessibility-review`, its findings graded with this rule's
   figures, not the skill's (it audits WCAG 2.1 and knows neither the 24 px
   floor nor which level 44 px belongs to).
@@ -28,7 +31,9 @@ line; it is never the line.
 - **R3.** By hand: name the primary action of the screen; count what is
   drawn in the primary style; say what the eye lands on first and whether
   that is the most important thing; find every destructive action (delete,
-  remove, revoke) and check that none wears the primary style. With skills: `design:design-critique`,
+  remove, revoke) and check that none wears the primary style; count the
+  items of every menu, frequent ones first, the rest behind one "More"; open
+  every sheet and dialog and check that the screen behind it is dimmed. With skills: `design:design-critique`,
   its first impression and visual hierarchy parts.
 
 - **R4.** By hand: search the mockup's styles for a colour, a spacing or a
@@ -71,7 +76,8 @@ line; it is never the line.
 - **R9.** By hand: list every action of the screen and point to the drawing
   of its result; for a destructive one, say whether it can be undone, then
   point to the undo or to the confirmation, which names the action and what
-  is lost. With skills: `design:ux-copy` for the confirmation and the result
+  is lost; check that each result shows on or beside the element acted on,
+  not only in a toast at the far edge. With skills: `design:ux-copy` for the confirmation and the result
   messages.
 
 Two more skills serve steps of the work, not a rule. Research before

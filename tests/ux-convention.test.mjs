@@ -295,6 +295,12 @@ describe("the UI/UX convention in this repo", () => {
       ["R6", /never hidden by sticky parts/, /sticky/],
       ["R6", /a placeholder is never the label/, /placeholder/],
       ["R7", /a new component draws its interaction states \(hover, focus, active, disabled/, /hover, focus, active, disabled/],
+      // Adopted 3 December 2026 (factory 0.6.10), from a second reading of Apple's guidelines.
+      ["R1", /a wait that can pass 400 ms draws its loading state/, /400 ms/],
+      ["R2", /the primary action sits beside what it acts on/, /beside/],
+      ["R3", /a menu lists its frequent actions first, the rest behind one "More"/, /More/],
+      ["R3", /a sheet or dialog dims the screen behind it/, /dim/],
+      ["R9", /the result shows on or beside the element acted on/, /on or beside/],
     ];
     for (const [rule, inRow, inChecklist] of folds) {
       expect(row(rule), `${rule} row`).toMatch(inRow);
@@ -305,6 +311,24 @@ describe("the UI/UX convention in this repo", () => {
     const adopted = candidates.split("\n").filter((l) => /\*\*Adopted, folded into R\d\b/.test(l));
     expect(adopted.map((l) => l.match(/folded into (R\d)/)[1]).sort()).toEqual(folds.map((f) => f[0]).sort());
     expect(candidates).not.toMatch(/Not applied/);
+  });
+
+  // Motion is not a tenth rule: no mockup shows it. Step 7 of the grill carries four
+  // checks for it (3 December 2026, factory 0.6.10, Apple's Motion page), each pointing
+  // to the rule it serves, and the grill record keeps nine lines.
+  test("grill step 7 carries the four motion checks, each tied to its rule", () => {
+    const skill = read("plugin", "skills", "ux-grill", "SKILL.md").replace(/\s+/g, " ");
+    const step7 = skill.split(/ (?=\d+\. \*\*)/).find((s) => s.startsWith("7. **")) ?? "";
+    const checks = [
+      ["M1", /M1\. Motion explains a change/],
+      ["M2", /M2\. The more often an action is used, the less it moves/],
+      ["M3", /M3\. Durations and easings are tokens, never typed by hand \(R4\)/],
+      ["M4", /M4\. Every animation has its reduced-motion path \(R6\)/],
+    ];
+    for (const [id, c] of checks) expect(step7, id).toMatch(c);
+    const doc = read("plugin", "docs", "conventions", "ux-design.md");
+    expect([...doc.matchAll(/^\| (R\d+) \|/gm)].map((m) => m[1])).toEqual(RULES);
+    expect(doc).not.toMatch(/^\| M\d \|/m);
   });
 
   // The writing rule holds in the research records and the changelog too, not only

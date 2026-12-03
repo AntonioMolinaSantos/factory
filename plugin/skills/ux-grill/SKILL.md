@@ -122,7 +122,12 @@ skill did what, and at which version.
    refines the approved layout and never redraws it. Motion stays under rule
    R6: every animation has its reduced-motion path. Without the skill,
    polish by hand against the checklists and add no motion the spec does
-   not ask for.
+   not ask for. Motion is no rule (no mockup shows it); check it here:
+   M1. Motion explains a change: a result confirmed, an element growing
+   into its detail. M2. The more often an action is used, the less it
+   moves: daily actions are instant. M3. Durations and easings are tokens,
+   never typed by hand (R4). M4. Every animation has its reduced-motion
+   path (R6).
    Capture again whatever changed (step 6), and write into the spec which
    skill drew or polished what, and at which version.
 8. **Grill.** One round per screen. In each round, put the nine rules in
