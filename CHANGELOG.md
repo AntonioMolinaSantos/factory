@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.11 (3 December 2026)
+
+- **What 0.6.10 left out of the agreed set.** R9: a frequent action shows
+  its result at once, before the server answers. "What a reviewer does":
+  R1's 400 ms wait and that R9 clause are timed on the built screen, since a
+  mockup cannot show them; a miss is P2. Grill step 7 gains M5: a card or
+  row that opens grows into its detail view rather than swapping to a new
+  screen (R8). Each has its check by hand and its source.
+- The always-read ceiling goes from 5,500 to 5,750 tokens (the next multiple of 250) to fit them.
+
 ## 0.6.10 (3 December 2026)
 
 - **Five more checks folded into four UI/UX rules**, from Apple's Human

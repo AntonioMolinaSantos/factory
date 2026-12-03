@@ -72,10 +72,10 @@ Buttons) into R3; what an error state says (3.3.1, level A, and 3.3.3, level
 AA) into R1; the interaction states of a new component into R7, on design
 practice only, with no primary text read behind it.
 
-A second reading on 3 December 2026 folded five more checks into R1, R2, R3
-and R9, and durations into R4, from Apple's Loading, Sheets, Menus and
+A second reading on 3 December 2026 folded six more checks into R1, R2, R3
+and R9 (the sixth in 0.6.11), and durations into R4, from Apple's Loading, Sheets, Menus and
 Feedback pages and three laws from memory (Doherty, Hick, Fitts); motion
-became four checks in the grill's step 7. The rows marked 3 December below
+became checks in the grill's step 7, five from 0.6.11. The rows marked 3 December below
 say which rests on what.
 
 ## The rules
@@ -197,13 +197,15 @@ keep the wording that was checked that day; the current wording is the
 convention's.
 
 **Second reading, 3 December 2026.** A short video of ten interface tips
-(second-hand, its on-screen text only) raised the candidates in the six
+(second-hand, its on-screen text only) raised the candidates in the seven
 rows marked 3 December below, checked against Apple's pages on Loading,
 Sheets, Menus, Feedback and Motion where Apple bears on them, and against
-three laws from memory where it does not. The owner adopted five, into R1,
-R2, R3 twice and R9, and durations joined R4's tokens. Motion has no record
+three laws from memory where it does not. The owner adopted six, into R1,
+R2, R3 twice and R9 twice (the second in 0.6.11), and durations joined R4's
+tokens. Motion has no record
 line of its own, since a screenshot cannot show it: four checks in the
-grill's step 7, two of them clauses of R4 and R6. Three of the video's tips (icon
+grill's step 7, two of them clauses of R4 and R6, and a fifth (0.6.11) for
+a card that grows into its detail (R8). Three of the video's tips (icon
 crossfades, rubber-band scrolling, mask reveals) were decoration and left
 out.
 
@@ -219,8 +221,9 @@ out.
 | The primary action sits beside what it acts on (3 December) | Fitts's law (Fitts, 1954: not read, from memory): the time to reach a target grows with its distance and shrinks with its size | **Adopted, folded into R2**, the rule that already sizes targets. Visible on a mockup. The law is about pointer travel; reading it as closeness to the object acted on is ours, and it rests on the law as remembered, not on a text read here. |
 | A menu lists its frequent actions first and stays short (3 December) | Apple, Menus: "Prefer listing important or frequently used menu items first." And: "Be mindful of menu length. People need more time and attention to read a long menu, which means they may miss the command they want." Hick's law (Hick, 1952: not read, from memory) | **Adopted, folded into R3**: the order of importance, applied to a menu. Putting rare items behind one "More" is one way to keep it short, a choice and not Apple's: the same page proposes separate menus first and says "Use submenus sparingly." |
 | A modal sheet or dialog dims the screen behind it (3 December) | Apple, Sheets: the page and form styles centre "content on top of a dimmed background view"; in macOS "The parent window is dimmed while the sheet is onscreen, signaling that people can't interact with it until they dismiss the sheet." | **Adopted, folded into R3**, for modal sheets only: the same page says that in iOS and iPadOS "a sheet can be either modal or nonmodal", and a non-modal one leaves the page live. The dimmed background is what makes a modal sheet the one thing to act on. Visible on a mockup. |
-| The result shows on or beside the element acted on (3 December) | Apple, Feedback: "When status feedback is available near the items it describes, people get important information without having to take action or leave their current context." | **Adopted, folded into R9**: where the result shows, not only that it shows. Apple's example is passive status (Mail's toolbar); applying it to the result of an action is our reading. A toast at the far edge alone fails it. |
-| Motion: purposeful, little on frequent actions, brief, optional (3 December) | Apple, Motion: "Don't add motion for the sake of adding motion." "In apps, generally avoid adding motion to UI interactions that occur frequently." "Aim for brevity and precision in feedback animations." "Make motion optional." | **Leave out** as a record line: a screenshot cannot show motion. It is four checks, M1 to M4, in the grill's step 7: M1 purpose, M2 frequency, M3 brief durations as tokens (R4's clause), M4 reduced motion (R6's clause). |
+| The result shows on or beside the element acted on (3 December) | Apple, Feedback: "When status feedback is available near the items it describes, people get important information without having to take action or leave their current context." | **Adopted, folded into R9**, first of two: where the result shows, not only that it shows. Apple's example is passive status (Mail's toolbar); applying it to the result of an action is our reading. A toast at the far edge alone fails it. |
+| A frequent action shows its result at once, before the server answers (3 December) | Apple, Loading: "Ideally, content displays instantly". Showing the result before the server confirms (an optimistic update) is design practice: no text read here states it. The 400 ms Doherty threshold (from memory) marks when a wait is felt | **Adopted, folded into R9**, second of two, in factory 0.6.11: agreed with the owner on 3 December and left out of 0.6.10 by mistake. A mockup can draw the result and its undo or error, not the timing: the reviewer times it on the built screen, with R1's 400 ms wait. |
+| Motion: purposeful, little on frequent actions, brief, optional (3 December) | Apple, Motion: "Don't add motion for the sake of adding motion." "In apps, generally avoid adding motion to UI interactions that occur frequently." "Aim for brevity and precision in feedback animations." "Make motion optional." | **Leave out** as a record line: a screenshot cannot show motion. It is checks in the grill's step 7: M1 purpose, M2 frequency, M3 brief durations as tokens (R4's clause), M4 reduced motion (R6's clause), and from 0.6.11 M5, a card that grows into its detail (R8). |
 | Space between targets | WCAG 2.5.8 spacing exception; Apple, Accessibility: "about 12 points of padding around elements that include a bezel" | **Leave out**: a 44 by 44 px target already clears it. |
 | Text resized to 200 percent | WCAG 1.4.4 (AA); `design:accessibility-review` (second-hand): "Zoom to 200%" | **Leave out** as a rule: the 320 px floor now in R2 is the same test at 400 percent of 1280 px. |
 | Contrast in the dark theme too | Apple, Accessibility, quoted under R4 | **Leave out** as a rule: R4 applies to every theme the mockup draws. Worth one line in the grill when a product ships a dark theme. |
@@ -273,6 +276,14 @@ Then, on 3 December 2026 (factory 0.6.10):
 - R9: the result shows on or beside the element acted on.
 - The grill's step 7 checks motion: M1 to M4, M3 and M4 being R4's and
   R6's clauses.
+
+Then, the same day, what 0.6.10 left out of the agreed set (factory 0.6.11):
+
+- R9: a frequent action shows its result at once, before the server answers.
+- "What a reviewer does": R1's 400 ms wait and that R9 clause are timed on
+  the built screen; a miss is P2.
+- The grill's step 7: M5, a card or row that opens grows into its detail
+  view rather than swapping to a new screen (R8).
 
 The count stays nine again.
 

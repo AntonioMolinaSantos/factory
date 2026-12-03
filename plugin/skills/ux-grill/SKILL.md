@@ -127,7 +127,8 @@ skill did what, and at which version.
    into its detail. M2. The more often an action is used, the less it
    moves: daily actions are instant. M3. Durations and easings are short
    tokens, never typed by hand (R4's clause). M4. Under R6, every animation
-   has its reduced-motion path.
+   has its reduced-motion path. M5. A card or row that opens grows into
+   its detail view rather than swapping to a new screen (R8).
    Capture again whatever changed (step 6), and write into the spec which
    skill drew or polished what, and at which version.
 8. **Grill.** One round per screen. In each round, put the nine rules in

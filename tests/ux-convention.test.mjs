@@ -301,6 +301,8 @@ describe("the UI/UX convention in this repo", () => {
       ["R3", /a menu lists its frequent actions first and stays short/, /names its frequent actions and they come first/],
       ["R3", /a modal sheet or dialog dims the screen behind it/, /modal sheet and dialog[^.]*dimmed \(a non-modal sheet/],
       ["R9", /the result shows on or beside the element acted on/, /result shows on or beside the element acted on/],
+      // Restored 3 December 2026 (factory 0.6.11), agreed with the owner and dropped from 0.6.10.
+      ["R9", /a frequent action shows its result at once, before the server answers/, /frequent action[^.]*at once, before the server answers/],
     ];
     for (const [rule, inRow, inChecklist] of folds) {
       expect(row(rule), `${rule} row`).toMatch(inRow);
@@ -316,7 +318,7 @@ describe("the UI/UX convention in this repo", () => {
   // Motion has no record line: a screenshot cannot show it. Step 7 of the grill carries
   // four checks for it (3 December 2026, factory 0.6.10, Apple's Motion page); M3 and M4
   // are R4's and R6's clauses, R4's row names durations, and the record keeps nine lines.
-  test("grill step 7 carries the four motion checks, M3 and M4 as R4's and R6's clauses", () => {
+  test("grill step 7 carries the five motion checks, M3 and M4 as R4's and R6's clauses", () => {
     const skill = read("plugin", "skills", "ux-grill", "SKILL.md").replace(/\s+/g, " ");
     const step7 = skill.split(/ (?=\d+\. \*\*)/).find((s) => s.startsWith("7. **")) ?? "";
     const checks = [
@@ -324,13 +326,18 @@ describe("the UI/UX convention in this repo", () => {
       ["M2", /M2\. The more often an action is used, the less it moves/],
       ["M3", /M3\. Durations and easings are short tokens, never typed by hand \(R4's clause\)/],
       ["M4", /M4\. Under R6, every animation has its reduced-motion path/],
+      ["M5", /M5\. A card or row that opens grows into its detail view rather than swapping to a new screen \(R8\)/],
     ];
     for (const [id, c] of checks) expect(step7, id).toMatch(c);
     expect(step7).toMatch(/write any miss and its fix into the spec/);
+    // What a mockup cannot show is timed on the built screen (0.6.11): R1's 400 ms wait and
+    // R9's frequent action, a miss graded P2 like any rule broken on a built screen.
     expect(step7).not.toMatch(/Motion stays under rule R6/);
     const doc = read("plugin", "docs", "conventions", "ux-design.md");
+    const reviewer = (doc.split(/^## What a reviewer does$/m)[1] ?? "").split(/^## /m)[0].replace(/\s+/g, " ");
     expect(doc.split("\n").find((l) => l.startsWith("| R4 |"))).toMatch(/No colour, spacing, radius or duration typed by hand/);
-    expect(doc.replace(/\s+/g, " ")).toMatch(/A second reading \(3 December 2026\) folded five more into R1, R2, R3 and R9/);
+    expect(doc.replace(/\s+/g, " ")).toMatch(/A second reading \(3 December 2026\) folded six more into R1, R2, R3 and R9/);
+    expect(reviewer).toMatch(/R1's 400 ms wait and R9's frequent action are timed on the built screen, since a mockup cannot show them; a miss is P2/);
     const findings = read("plugin", "docs", "research", "ux-rules-sources.md");
     expect(findings.split("\n").find((l) => l.startsWith("| Motion: "))).toMatch(/\*\*Leave out\*\* as a record line/);
     expect([...doc.matchAll(/^\| (R\d+) \|/gm)].map((m) => m[1])).toEqual(RULES);

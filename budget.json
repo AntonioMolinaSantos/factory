@@ -4,10 +4,10 @@
       "plugin/skills/ux-grill/SKILL.md",
       "plugin/docs/conventions/ux-design.md"
     ],
-    "measured": 5486,
-    "ceiling": 5500,
-    "measuredOn": "3 December 2026, factory 0.6.10"
+    "measured": 5559,
+    "ceiling": 5750,
+    "measuredOn": "3 December 2026, factory 0.6.11"
   },
   "estimate": "characters divided by 4, rounded up per file (scripts/token-budget.mjs)",
-  "note": "alwaysRead.files is the one list of what every grill reads: scripts/token-budget.mjs and its test read it here. Raise the ceiling in the same pull request as a deliberate growth, and say why."
+  "note": "alwaysRead.files is the one list of what every grill reads: scripts/token-budget.mjs and its test read it here. Raise the ceiling in the same pull request as a deliberate growth, and say why. Raised from 5,500 to 5,750 (the next multiple of 250) in 0.6.11: the R9 clause and M5 the owner agreed on 3 December, left out of 0.6.10, did not fit."
 }
