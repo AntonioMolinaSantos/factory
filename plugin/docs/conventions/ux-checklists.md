@@ -81,7 +81,10 @@ line; it is never the line.
   of its result; for a destructive one, say whether it can be undone, then
   point to the undo or to the confirmation, which names the action and what
   is lost; check that each result shows on or beside the element acted on,
-  not only in a toast at the far edge. With skills: `design:ux-copy` for the confirmation and the result
+  not only in a toast at the far edge; for each frequent action (one the
+  screen is used for daily), point to the drawing of its result shown at
+  once, before the server answers, and of the undo or the error if the server then refuses
+  (the built screen is timed by the reviewer). With skills: `design:ux-copy` for the confirmation and the result
   messages.
 
 Two more skills serve steps of the work, not a rule. Research before

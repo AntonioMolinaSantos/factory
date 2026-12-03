@@ -55,7 +55,7 @@ checkable on a mockup or a screenshot, which is the test for adding a tenth.
 | R6 | Keyboard and focus | Every action reachable by keyboard; a visible focus, and focus is never hidden by sticky parts (a header, a bar, a sheet); labelled inputs, and a placeholder is never the label; reduced motion respected |
 | R7 | Reuse before invent | The spec names the existing component each part reuses; a new component says why none fitted, and a new component draws its interaction states (hover, focus, active, disabled, where they apply) |
 | R8 | The journey | Where the user arrives from, what happens after, how to go back or undo |
-| R9 | Feedback | Every action shows its result on the screen; a destructive one that cannot be undone asks first, and one that can be undone offers the undo instead; the result shows on or beside the element acted on, not only in a distant message |
+| R9 | Feedback | Every action shows its result on the screen; a destructive one that cannot be undone asks first, and one that can be undone offers the undo instead; the result shows on or beside the element acted on, not only in a distant message; a frequent action shows its result at once, before the server answers |
 
 The first grill (21 November 2026) found three gaps. Two became part of a
 rule, because a mockup or a screenshot can show them: what R1 draws is bound
@@ -70,8 +70,8 @@ rule, never a tenth: what an error state says (R1), a destructive action is
 never the primary one (R3), colour is never the only signal (R4), focus never
 hidden by sticky parts and a placeholder never the label (R6), the
 interaction states of a new component (R7). A second reading (3 December
-2026) folded five more into R1, R2, R3 and R9, and durations into R4; motion,
-which a screenshot cannot show, has four checks in the grill's step 7. The sources, rule by rule:
+2026) folded six more into R1, R2, R3 and R9, and durations into R4; motion,
+which a screenshot cannot show, has five checks in the grill's step 7. The sources, rule by rule:
 [`../research/ux-rules-sources.md`](../research/ux-rules-sources.md).
 
 ## How each rule is checked
@@ -137,6 +137,8 @@ merge.
 - A built screen that differs from the approved mockup, or lacks a state the
   mockup drew, is a contradiction with the spec. That was already P1.
 - Any other rule broken on a built screen is P2 and becomes a ticket.
+  R1's 400 ms wait and R9's frequent action are timed on the built screen,
+  since a mockup cannot show them; a miss is P2.
 - A `needed` spec with no mockup or no grill record is incomplete: say so at
   the spec, the only round where the answer is cheap.
 - The factory's product reviewer runs design critique and accessibility
