@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.6.10 (3 December 2026)
+
+- **Five more checks folded into four UI/UX rules**, from Apple's Human
+  Interface Guidelines (Loading, Sheets, Menus, Feedback) and three laws
+  from memory (Doherty, Hick, Fitts). R1: a wait that can pass 400 ms draws
+  its loading state. R2: the primary action sits beside what it acts on.
+  R3: a menu lists its frequent actions first and stays short, and a modal
+  sheet or dialog dims the screen behind it. R9: the result shows on or
+  beside the element acted on. R4 adds durations to what is never typed by
+  hand. Each has its check by hand in `ux-checklists.md` and its source in
+  `ux-rules-sources.md`. The count stays nine, so the grill record and the
+  factory's parser are unchanged.
+- **Motion is checked in the grill's step 7**, with no record line of its
+  own, since a screenshot cannot show it: M1, motion explains a change; M2,
+  the more often an action is used, the less it moves; M3, short durations
+  and easings as tokens (R4's clause); M4, the reduced-motion path (R6's
+  clause). From Apple's Motion page. A miss is written into the spec.
+
 ## 0.6.9 (2 December 2026)
 
 - **Two review rounds, the second only after a P1** (`review-loop.md`: two

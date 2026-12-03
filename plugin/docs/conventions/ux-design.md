@@ -47,15 +47,15 @@ checkable on a mockup or a screenshot, which is the test for adding a tenth.
 
 | Rule | Name | What the screen shows |
 | --- | --- | --- |
-| R1 | Every state is drawn | Empty, loading, error, long or partial content, success. One drawing per state, not a sentence promising it. Only the states the product's real flow supports: check the data model before inventing a state or rejecting one, and say in the spec why a state is not drawn; an error state says what went wrong and how to fix it, and names the field when there is one |
-| R2 | Two widths | 375 px and 1280 px, no horizontal scroll, and none when the narrow screen is squeezed to 320 px (a data table, a map or a diagram may scroll inside its own box); touch targets of at least 44 by 44 px, a link inside a sentence excepted |
-| R3 | One primary action | One per screen, and the order of importance reads at a glance; a destructive action is never the primary one |
-| R4 | Tokens only | No colour, spacing or radius typed by hand; text contrast of at least 4.5 to 1, and at least 3 to 1 for what identifies a control or its state (an input's border, an icon, the focus ring), both measured rather than judged by eye; colour is never the only signal (an error is red and also says so in words or with an icon); no decoration crosses a line of text, checked by geometry (the text boxes against the decoration's edges, at both widths) rather than by eye |
+| R1 | Every state is drawn | Empty, loading, error, long or partial content, success. One drawing per state, not a sentence promising it. Only the states the product's real flow supports: check the data model before inventing a state or rejecting one, and say in the spec why a state is not drawn; an error state says what went wrong and how to fix it, and names the field when there is one; a wait that can pass 400 ms (any network call) draws its loading state, never a blank |
+| R2 | Two widths | 375 px and 1280 px, no horizontal scroll, and none when the narrow screen is squeezed to 320 px (a data table, a map or a diagram may scroll inside its own box); touch targets of at least 44 by 44 px, a link inside a sentence excepted; the primary action sits beside what it acts on |
+| R3 | One primary action | One per screen, and the order of importance reads at a glance; a destructive action is never the primary one; a menu lists its frequent actions first and stays short; a modal sheet or dialog dims the screen behind it |
+| R4 | Tokens only | No colour, spacing, radius or duration typed by hand; text contrast of at least 4.5 to 1, and at least 3 to 1 for what identifies a control or its state (an input's border, an icon, the focus ring), both measured rather than judged by eye; colour is never the only signal (an error is red and also says so in words or with an icon); no decoration crosses a line of text, checked by geometry (the text boxes against the decoration's edges, at both widths) rather than by eye |
 | R5 | Real content | Real copy in every locale the repo ships, the longest realistic strings, no placeholder text |
 | R6 | Keyboard and focus | Every action reachable by keyboard; a visible focus, and focus is never hidden by sticky parts (a header, a bar, a sheet); labelled inputs, and a placeholder is never the label; reduced motion respected |
 | R7 | Reuse before invent | The spec names the existing component each part reuses; a new component says why none fitted, and a new component draws its interaction states (hover, focus, active, disabled, where they apply) |
 | R8 | The journey | Where the user arrives from, what happens after, how to go back or undo |
-| R9 | Feedback | Every action shows its result on the screen; a destructive one that cannot be undone asks first, and one that can be undone offers the undo instead |
+| R9 | Feedback | Every action shows its result on the screen; a destructive one that cannot be undone asks first, and one that can be undone offers the undo instead; the result shows on or beside the element acted on, not only in a distant message |
 
 The first grill (21 November 2026) found three gaps. Two became part of a
 rule, because a mockup or a screenshot can show them: what R1 draws is bound
@@ -69,7 +69,9 @@ and R9, and found six more things a mockup can show, each folded into its
 rule, never a tenth: what an error state says (R1), a destructive action is
 never the primary one (R3), colour is never the only signal (R4), focus never
 hidden by sticky parts and a placeholder never the label (R6), the
-interaction states of a new component (R7). The sources, rule by rule:
+interaction states of a new component (R7). A second reading (3 December
+2026) folded five more into R1, R2, R3 and R9, and durations into R4; motion,
+which a screenshot cannot show, has four checks in the grill's step 7. The sources, rule by rule:
 [`../research/ux-rules-sources.md`](../research/ux-rules-sources.md).
 
 ## How each rule is checked

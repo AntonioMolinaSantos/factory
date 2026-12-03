@@ -1,6 +1,6 @@
 # Research: the nine UI/UX rules against their primary sources
 
-Read on 21 November 2026. The question: do the nine rules of
+Read on 21 November 2026, with a second reading on 3 December 2026. The question: do the nine rules of
 [`../conventions/ux-design.md`](../conventions/ux-design.md) stand on the
 primary texts, or only on general knowledge? Each rule is checked below
 against the texts that own the claim.
@@ -71,6 +71,12 @@ of 3.3.2, level A) into R6; a destructive action never the primary one (Apple,
 Buttons) into R3; what an error state says (3.3.1, level A, and 3.3.3, level
 AA) into R1; the interaction states of a new component into R7, on design
 practice only, with no primary text read behind it.
+
+A second reading on 3 December 2026 folded five more checks into R1, R2, R3
+and R9, and durations into R4, from Apple's Loading, Sheets, Menus and
+Feedback pages and three laws from memory (Doherty, Hick, Fitts); motion
+became four checks in the grill's step 7. The rows marked 3 December below
+say which rests on what.
 
 ## The rules
 
@@ -190,6 +196,17 @@ row below says where it went. The rest stay left out. The rule tables above
 keep the wording that was checked that day; the current wording is the
 convention's.
 
+**Second reading, 3 December 2026.** A short video of ten interface tips
+(second-hand, its on-screen text only) raised the candidates in the six
+rows marked 3 December below, checked against Apple's pages on Loading,
+Sheets, Menus, Feedback and Motion where Apple bears on them, and against
+three laws from memory where it does not. The owner adopted five, into R1,
+R2, R3 twice and R9, and durations joined R4's tokens. Motion has no record
+line of its own, since a screenshot cannot show it: four checks in the
+grill's step 7, two of them clauses of R4 and R6. Three of the video's tips (icon
+crossfades, rubber-band scrolling, mask reveals) were decoration and left
+out.
+
 | Candidate | Source | Recommendation |
 | --- | --- | --- |
 | Colour is never the only signal (an error is red and also says so) | WCAG 1.4.1 Use of Color, Level A: "Color is not used as the only visual means of conveying information, indicating an action, prompting a response, or distinguishing a visual element." Apple, Accessibility: "Convey information with more than color alone." | **Adopted, folded into R4**, the rule that already measures colour: "colour is never the only signal". Level A, visible on a mockup. The strongest candidate of the list. |
@@ -198,12 +215,18 @@ convention's.
 | An error says which field, what happened and how to fix it | WCAG 3.3.1 Error Identification (A) and 3.3.3 Error Suggestion (AA); `design:ux-copy` (second-hand): "What happened + Why + How to fix" | **Adopted, folded into R1**: the error state is already drawn, this says what its drawing must contain, "what went wrong and how to fix it". |
 | A visible label, not a placeholder standing in for one | WCAG 3.3.2 (A) asks for "labels or instructions" and does not name placeholders; `design:accessibility-review` (second-hand) lists "Missing form labels" | **Adopted, folded into R6** as a reading of "labelled inputs", the owner's choice: "a placeholder is never the label". No primary text read here states it in those words. |
 | Interaction states of a component: hover, active, disabled, loading | `design:design-system` (second-hand); Material Design 3 on states (not read, from memory) | **Adopted, folded into R7**: "a new component draws its interaction states" (hover, focus, active, disabled, where they apply; loading stays with R1). R1 covers the states of the data, not of the control. It rests on design practice: no primary text read here states it. |
+| A wait that can pass 400 ms draws its loading state (3 December) | Apple, Loading: "Show something as soon as possible. If you make people wait for loading to complete before displaying anything, they can interpret the lack of content as a problem". The 400 ms figure is the Doherty threshold (Doherty and Thadani, IBM, 1982: not read, from memory) | **Adopted, folded into R1**: R1 already draws a loading state; this says when one is owed. A mockup cannot time a wait, so the checklist reads it as any network call. The figure is a choice. |
+| The primary action sits beside what it acts on (3 December) | Fitts's law (Fitts, 1954: not read, from memory): the time to reach a target grows with its distance and shrinks with its size | **Adopted, folded into R2**, the rule that already sizes targets. Visible on a mockup. The law is about pointer travel; reading it as closeness to the object acted on is ours, and it rests on the law as remembered, not on a text read here. |
+| A menu lists its frequent actions first and stays short (3 December) | Apple, Menus: "Prefer listing important or frequently used menu items first." And: "Be mindful of menu length. People need more time and attention to read a long menu, which means they may miss the command they want." Hick's law (Hick, 1952: not read, from memory) | **Adopted, folded into R3**: the order of importance, applied to a menu. Putting rare items behind one "More" is one way to keep it short, a choice and not Apple's: the same page proposes separate menus first and says "Use submenus sparingly." |
+| A modal sheet or dialog dims the screen behind it (3 December) | Apple, Sheets: the page and form styles centre "content on top of a dimmed background view"; in macOS "The parent window is dimmed while the sheet is onscreen, signaling that people can't interact with it until they dismiss the sheet." | **Adopted, folded into R3**, for modal sheets only: the same page says that in iOS and iPadOS "a sheet can be either modal or nonmodal", and a non-modal one leaves the page live. The dimmed background is what makes a modal sheet the one thing to act on. Visible on a mockup. |
+| The result shows on or beside the element acted on (3 December) | Apple, Feedback: "When status feedback is available near the items it describes, people get important information without having to take action or leave their current context." | **Adopted, folded into R9**: where the result shows, not only that it shows. Apple's example is passive status (Mail's toolbar); applying it to the result of an action is our reading. A toast at the far edge alone fails it. |
+| Motion: purposeful, little on frequent actions, brief, optional (3 December) | Apple, Motion: "Don't add motion for the sake of adding motion." "In apps, generally avoid adding motion to UI interactions that occur frequently." "Aim for brevity and precision in feedback animations." "Make motion optional." | **Leave out** as a record line: a screenshot cannot show motion. It is four checks, M1 to M4, in the grill's step 7: M1 purpose, M2 frequency, M3 brief durations as tokens (R4's clause), M4 reduced motion (R6's clause). |
 | Space between targets | WCAG 2.5.8 spacing exception; Apple, Accessibility: "about 12 points of padding around elements that include a bezel" | **Leave out**: a 44 by 44 px target already clears it. |
 | Text resized to 200 percent | WCAG 1.4.4 (AA); `design:accessibility-review` (second-hand): "Zoom to 200%" | **Leave out** as a rule: the 320 px floor now in R2 is the same test at 400 percent of 1280 px. |
 | Contrast in the dark theme too | Apple, Accessibility, quoted under R4 | **Leave out** as a rule: R4 applies to every theme the mockup draws. Worth one line in the grill when a product ships a dark theme. |
 | Text alternatives, names and roles, focus order, landmarks, screen reader output | WCAG 1.1.1, 4.1.2, 2.4.3 (all Level A); `design:accessibility-review` (second-hand) | **Leave out**: none shows on a mockup or a screenshot. They belong to the accessibility review of the built screen, which the product reviewer already runs. |
 | No keyboard trap in a modal | WCAG 2.1.2 (Level A, not read here: from memory); `design:accessibility-review` (second-hand): "Focus traps in modals" | **Leave out**: behaviour of the built screen, same place as above. |
-| Autoplaying media, time limits, auto-dismissing messages | WCAG 2.2.2 Pause, Stop, Hide (A); Apple, Accessibility: "Minimize use of time-boxed interface elements." | **Leave out**: applies to few screens. A toast that carries the only copy of a result is worth a question under R9. |
+| Autoplaying media, time limits, auto-dismissing messages | WCAG 2.2.2 Pause, Stop, Hide (A); Apple, Accessibility: "Minimize use of time-boxed interface elements." | **Leave out**: applies to few screens. A toast at the far edge that carries the only copy of a result fails R9 since 3 December. |
 | First impression, emotional reaction, "what draws the eye first" | `design:design-critique` (second-hand) | **Leave out**: a judgement, not a check. The grill's free round is where it is asked. |
 | Same term for the same thing everywhere | `design:ux-copy` (second-hand); WCAG 3.2.4 (AA) | **Leave out**: R5 and R7 already carry it. |
 
@@ -240,6 +263,19 @@ Then, the candidates the owner adopted, each inside an existing rule:
 The count stays nine, so the script, the skill and the record format are
 unchanged.
 
+Then, on 3 December 2026 (factory 0.6.10):
+
+- R1: a wait that can pass 400 ms draws its loading state, never a blank.
+- R2: the primary action sits beside what it acts on.
+- R3: a menu lists its frequent actions first and stays short; a modal
+  sheet or dialog dims the screen behind it.
+- R4: durations are tokens too.
+- R9: the result shows on or beside the element acted on.
+- The grill's step 7 checks motion: M1 to M4, M3 and M4 being R4's and
+  R6's clauses.
+
+The count stays nine again.
+
 ## Sources
 
 | Source | How far it was read | Date read |
@@ -250,6 +286,10 @@ unchanged.
 | Apple Human Interface Guidelines: Layout, Buttons, Alerts, Loading, Feedback, Undo and redo, Motion (same site, `/layout`, `/buttons`, `/alerts`, `/loading`, `/feedback`, `/undo-and-redo`, `/motion`) | read in part (the passages on hierarchy, adaptability, hit regions, roles, confirmation, progress and undo) | 21 November 2026 |
 | Nielsen Norman Group, "10 Usability Heuristics for User Interface Design", `https://www.nngroup.com/articles/ten-usability-heuristics/` | not read, from memory (host unreachable); heuristic numbers and names only, no quotation | not read |
 | Material Design 3, `https://m3.material.io/` (states, hierarchy, touch targets) | not read, from memory (host unreachable); the 48 by 48 dp figure only | not read |
+| Apple Human Interface Guidelines: Loading, Sheets, Menus, Feedback, Motion (same site, `/loading`, `/sheets`, `/menus`, `/feedback`, `/motion`) | read in part (the passages on loading, dimming, menu order and length, status near its item, and motion) | 3 December 2026 |
+| Doherty, W. J. and Thadani, A. J., "The Economic Value of Rapid Response Time", IBM, 1982 | not read, from memory; the 400 ms figure only | not read |
+| Hick, W. E., "On the rate of gain of information", 1952, and Fitts, P. M., "The information capacity of the human motor system in controlling the amplitude of movement", 1954 | not read, from memory; each law's statement only | not read |
+| A short video of ten interface tips, the origin of the 3 December candidates | second-hand, its on-screen text only | 3 December 2026 |
 | `design:accessibility-review` skill | second-hand, read in full | 21 November 2026 |
 | `design:design-critique` skill | second-hand, read in full | 21 November 2026 |
 | `design:ux-copy` skill | second-hand, read in full | 21 November 2026 |
@@ -260,5 +300,5 @@ unchanged.
 To finish the reading: allow `www.w3.org`, `www.nngroup.com` and
 `m3.material.io` in the network of the session, confirm the criterion
 numbers and levels against the published Recommendation, and replace the
-two "from memory" rows with quotations. R3, R7 and R8 would gain the most:
+"from memory" rows with quotations (the 3 December laws need their papers). R3, R7 and R8 would gain the most:
 their closest statements are NN/g's.
