@@ -71,6 +71,12 @@ The repository has to be factory-ready
 - the Codex GitHub app on the repository;
 - `git` and an authenticated `gh` where the session runs.
 
+For visual checks, the approver needs to read the product reviewer's
+screenshots outside the checkout. Add `Read(~/.claude/factory-evidence/**)`
+to the session's allow rules. If `permissions.blockReadsOutsideWorkingDirectories`
+is on, also add the screenshot folder with `/add-dir ~/.claude/factory-evidence`
+or list it in `permissions.additionalDirectories`.
+
 ## Quickstart: one run
 
 1. Write an issue with testable acceptance criteria, and label it
