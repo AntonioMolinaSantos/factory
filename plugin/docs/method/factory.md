@@ -206,9 +206,11 @@ return as schema objects, not judged by a model:
    Which screenshots it may open is decided in code first: plain PNG file
    names returned by the product reviewer, joined to the script's own evidence
    directory for the reviewed commit, for a visual criterion of the spec, from
-   the last review round only (a fix may have changed the screens). A reviewer
-   never supplies a path. A visual
-   criterion without such a screenshot escalates before the approver runs.
+   the last review round only (a fix may have changed the screens), and taken
+   on the head the gate reads: a fix that got a Codex pass and no product
+   review leaves no screenshot of its head (0.6.12). A reviewer never
+   supplies a path. A visual criterion without such a screenshot escalates
+   before the approver runs.
 5. **Head again, in code.** After the approver, the base, head and checks are
    read once more; a change since the gate escalates, merge or not, so
    nothing that arrived during the approval is reported approved.
