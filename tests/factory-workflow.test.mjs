@@ -544,6 +544,26 @@ describe("factory workflow: round one of a review", () => {
     expect(calls.find((c) => c.label === "review:product:2").prompt).toMatch(/every visual criterion/);
   });
 
+  test("screenshots of a commit a later fix replaced never reach the approver", async () => {
+    // An outside review (Codex, 12 December 2026): a P2-only fix gets a Codex
+    // pass and no product review, so the round stays and the old screen passed.
+    const moved = (prompt) => ({ ...fixAll(prompt), headSha: "bbbbbbb" });
+    const { result, labels } = await run({ issue: 5 }, {
+      spec: visual,
+      "review:correctness:1": { applicable: true, available: true, findings: [{ severity: "P2", category: "correctness", file: "a", line: 1, summary: "small", fix: "f", inScope: true }] },
+      "review:product:1": product(1),
+      "fix:1": moved,
+      "ci:fix": { checks: "success", headSha: "bbbbbbb" },
+      "codex:head:1": { ...codexClean, reviewedSha: "bbbbbbb" },
+      "gate:facts": { ...defaults()["gate:facts"], headSha: "bbbbbbb" },
+      "merge:verify": { base: "dev", headSha: "bbbbbbb", checks: "success" },
+    });
+    expect(labels).toContain("codex:head:1");
+    expect(labels).not.toContain("approver");
+    expect(result).toMatchObject({ decision: "escalated", label: "needs-triage" });
+    expect(result.reason).toMatch(/A1/);
+  });
+
   test("anything but a plain PNG file name is rejected in code, so no path of the reviewer's choosing reaches the approver", async () => {
     for (const file of ["/tmp/.claude/factory-evidence/o-r/issue-5/aaa/round-1/a1.png", "../.env.png", "C:/Users/x/a1.png", "sub/a1.png", "a1.txt", ".env"]) {
       const { result, labels } = await run({ issue: 5 }, { spec: visual, "review:product:1": product(1, file) });
@@ -1545,12 +1565,12 @@ describe("factory workflow: 0.5 measurement", () => {
   test("the report carries the version, the tier and every agent the run spent, by model", async () => {
     const { result, calls } = await run({ issue: 5, merge: true });
     expect(result.version).toBe(PLUGIN.version);
-    expect(result.version).toBe("0.6.11");
+    expect(result.version).toBe("0.6.12");
     expect(result.agents.total).toBe(calls.length);
     const byModel = {};
     for (const c of calls) byModel[c.opts.model || "session"] = (byModel[c.opts.model || "session"] || 0) + 1;
     expect(result.agents.byModel).toEqual(byModel);
-    expect(calls.find((c) => c.label === "report").prompt).toContain('"version": "0.6.11"');
+    expect(calls.find((c) => c.label === "report").prompt).toContain('"version": "0.6.12"');
   });
 
   test("output tokens are what the run spent from the runtime's budget, or null when it gives none", async () => {
@@ -1569,7 +1589,7 @@ describe("factory workflow: 0.5 measurement", () => {
 
   test("a refusal at intake still says which version refused", async () => {
     const { result } = await run({ issue: 5 }, { intake: { repo: "o/r", issues: [issue(5, { closedByOpenPr: true })] } });
-    expect(result.version).toBe("0.6.11");
+    expect(result.version).toBe("0.6.12");
   });
 });
 
@@ -2136,10 +2156,10 @@ describe("factory workflow: 0.6.0 the UI/UX verdict", () => {
     for (const k of ["ownerType", "ownerLogin"]) expect(c.opts.schema.required).toContain(k);
   });
 
-  test("VERSION is 0.6.11, equal to plugin.json", () => {
+  test("VERSION is 0.6.12, equal to plugin.json", () => {
     const plugin = JSON.parse(readFileSync(path.join(root, "plugin", ".claude-plugin", "plugin.json"), "utf8"));
     const version = SCRIPT.match(/const VERSION = '([^']+)'/)[1];
-    expect(version).toBe("0.6.11");
+    expect(version).toBe("0.6.12");
     expect(plugin.version).toBe(version);
   });
 });

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.12 (12 December 2026)
+
+- **A screenshot proves only the commit it was taken on.** A fix that
+  carried only P2 findings, or came after round two, got a Codex pass and no
+  product review, so the round count stayed and the gate accepted the
+  screenshots of the commit before the fix: a fix could break a visual
+  criterion while the approver judged the old screen. Evidence now carries
+  its commit, and the gate keeps only screenshots of the head it read; a
+  visual criterion with none escalates. Found by an outside Codex review.
+
 ## 0.6.11 (3 December 2026)
 
 - **What 0.6.10 left out of the agreed set.** R9: a frequent action shows
